@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
+import com.example.componentkit.ui.components.KitSegmentedToggle
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
@@ -31,6 +32,7 @@ fun ComponentShowcaseScreen( useDynamic: Boolean, onDynamicChange: (Boolean) -> 
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var selectedView by rememberSaveable { mutableStateOf(0) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -58,6 +60,11 @@ fun ComponentShowcaseScreen( useDynamic: Boolean, onDynamicChange: (Boolean) -> 
                 onValueChange = { name = it }, label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
 
+            )
+            KitSegmentedToggle(
+                options = listOf("Pending", "Active", "Done"),
+                selectedIndex = selectedView,
+                onSelect = { selectedView = it }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton("Next status", onClick = {
