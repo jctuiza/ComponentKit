@@ -84,7 +84,7 @@ fun ComponentShowcaseScreen( useDynamic: Boolean, onDynamicChange: (Boolean) -> 
                 onExpandedChange = { expanded = it },
                 trailing = { StatusChip(status) }
             ) {
-                Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+                Text("Hello, ${name.ifBlank { "Cedrick Tuiza" }}! This card reads only from MaterialTheme.")
             }
         }
     }
